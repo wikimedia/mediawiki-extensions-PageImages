@@ -231,4 +231,98 @@ class PageImageCandidateProcessorTest extends MediaWikiIntegrationTestCase {
 			[ 'A.jpg', [ 'something' => [ 'value' => 'something' ] ], true ],
 		];
 	}
+
+	/**
+	 * Scores every candidate by the width given in its filename, so that provider
+	 * cases can state the expected ordering without restating the scoring rules.
+	 */
+	private function getProcessorScoringByWidth(): PageImageCandidateProcessor {
+		$mock = $this->getMockBuilder( PageImageCandidateProcessor::class )
+			->setConstructorArgs( [
+				$this->getServiceContainer()->getMainConfig(),
+				$this->getRepoGroup(),
+				$this->createMock( WANObjectCache::class ),
+				$this->createMock( HttpRequestFactory::class ),
+				$this->createMock( ILBFactory::class ),
+				$this->createMock( TitleFactory::class ),
+				$this->createMock( LinksMigration::class ),
+			] )
+			->onlyMethods( [ 'getScore' ] )
+			->getMock();
+		$mock->method( 'getScore' )
+			->willReturnCallback(
+				static fn ( PageImageCandidate $image ) => $image->getFullWidth()
+			);
+		return $mock;
+	}
+
+	/**
+	 * @dataProvider provideRankImages
+	 * @covers \PageImages\PageImageCandidateProcessor::rankImages
+	 */
+	public function testRankImages( array $widthsByName, array $expected ) {
+		$images = [];
+		foreach ( $widthsByName as [ $name, $width ] ) {
+			$images[] = PageImageCandidate::newFromArray( [
+				'filename' => $name,
+				'fullwidth' => $width,
+			] );
+		}
+
+		$this->assertSame(
+			$expected,
+			$this->getProcessorScoringByWidth()->rankImages( $images )
+		);
+	}
+
+	public static function provideRankImages() {
+		return [
+			'empty input' => [ [], [] ],
+			'ordered by score, not by position' => [
+				[ [ 'low.jpg', 1 ], [ 'high.jpg', 30 ], [ 'mid.jpg', 10 ] ],
+				[ 'high.jpg', 'mid.jpg', 'low.jpg' ],
+			],
+			'non-positive scores are dropped' => [
+				[ [ 'zero.jpg', 0 ], [ 'kept.jpg', 5 ], [ 'negative.jpg', -100 ] ],
+				[ 'kept.jpg' ],
+			],
+			'everything unsuitable' => [
+				[ [ 'zero.jpg', 0 ], [ 'negative.jpg', -1 ] ],
+				[],
+			],
+			'a repeated file appears once, at its best score' => [
+				[ [ 'repeat.jpg', 1 ], [ 'other.jpg', 5 ], [ 'repeat.jpg', 30 ] ],
+				[ 'repeat.jpg', 'other.jpg' ],
+			],
+			'ties keep the order they appear in' => [
+				[ [ 'first.jpg', 7 ], [ 'second.jpg', 7 ], [ 'third.jpg', 7 ] ],
+				[ 'first.jpg', 'second.jpg', 'third.jpg' ],
+			],
+		];
+	}
+
+	/**
+	 * rankImages() must not pay for the metadata lookups findBestImages() needs,
+	 * since callers taking several images apply their own licensing rule.
+	 *
+	 * @covers \PageImages\PageImageCandidateProcessor::rankImages
+	 */
+	public function testRankImagesDoesNotCheckLicences() {
+		$mock = $this->getMockBuilder( PageImageCandidateProcessor::class )
+			->setConstructorArgs( [
+				$this->getServiceContainer()->getMainConfig(),
+				$this->getRepoGroup(),
+				$this->createMock( WANObjectCache::class ),
+				$this->createMock( HttpRequestFactory::class ),
+				$this->createMock( ILBFactory::class ),
+				$this->createMock( TitleFactory::class ),
+				$this->createMock( LinksMigration::class ),
+			] )
+			->onlyMethods( [ 'getScore', 'isImageFree' ] )
+			->getMock();
+		$mock->method( 'getScore' )->willReturn( 10 );
+		$mock->expects( $this->never() )->method( 'isImageFree' );
+
+		$mock->rankImages( [ PageImageCandidate::newFromArray( [ 'filename' => 'A.jpg' ] ) ] );
+	}
 }
