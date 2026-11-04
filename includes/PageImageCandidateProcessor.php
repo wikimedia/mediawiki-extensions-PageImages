@@ -48,16 +48,7 @@ class PageImageCandidateProcessor {
 			return [ false, false ];
 		}
 
-		// Determine the image scores
-
-		$scores = [];
-		$counter = 0;
-
-		foreach ( $images as $image ) {
-			$score = $this->getScore( $image, $counter++ );
-			$fileName = $image->getFileName();
-			$scores[$fileName] = max( $scores[$fileName] ?? -1, $score );
-		}
+		$scores = $this->scoreByFileName( $images );
 
 		$bestImageName = false;
 		$freeImageName = false;
@@ -73,6 +64,49 @@ class PageImageCandidateProcessor {
 			}
 		}
 		return [ $bestImageName, $freeImageName ];
+	}
+
+	/**
+	 * Rank candidates by score, best first.
+	 *
+	 * Does not filter out images by copyright status.
+	 *
+	 * @since 1.48
+	 * @param PageImageCandidate[] $images
+	 * @return string[] File names, best first. Images scoring zero or less are
+	 *  omitted, since a non-positive score means the image is unsuitable rather than
+	 *  merely weak. A file used more than once keeps its best score and appears once.
+	 */
+	public function rankImages( array $images ): array {
+		$scores = array_filter(
+			$this->scoreByFileName( $images ),
+			static fn ( $score ) => $score > 0
+		);
+		arsort( $scores, SORT_NUMERIC );
+
+		return array_keys( $scores );
+	}
+
+	/**
+	 * Score every candidate, keyed by file name.
+	 *
+	 * A file used more than once on a page keeps its best score, since the same image
+	 * can appear both as a small icon and as a full-size illustration.
+	 *
+	 * @param PageImageCandidate[] $images
+	 * @return float[] Scores keyed by file name, in the order the images were given
+	 */
+	private function scoreByFileName( array $images ): array {
+		$scores = [];
+		$position = 0;
+
+		foreach ( $images as $image ) {
+			$score = $this->getScore( $image, $position++ );
+			$fileName = $image->getFileName();
+			$scores[$fileName] = max( $scores[$fileName] ?? -1, $score );
+		}
+
+		return $scores;
 	}
 
 	/**
