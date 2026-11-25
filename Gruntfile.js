@@ -1,5 +1,3 @@
-/* eslint-env node */
-
 module.exports = function ( grunt ) {
 	var conf = grunt.file.readJSON( 'extension.json' );
 
@@ -13,10 +11,7 @@ module.exports = function ( grunt ) {
 				cache: true,
 				fix: grunt.option( 'fix' )
 			},
-			all: [
-				'**/*.{js,json}',
-				'!{vendor,node_modules}/**'
-			]
+			all: [ '.' ]
 		}
 	} );
 
