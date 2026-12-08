@@ -145,7 +145,7 @@ class PageImageCandidateProcessorTest extends MediaWikiIntegrationTestCase {
 				$this->createMock( HttpRequestFactory::class ),
 				$this->createMock( ILBFactory::class ),
 				$this->createMock( TitleFactory::class ),
-				$this->createMock( LinksMigration::class )
+				$this->createMock( LinksMigration::class ),
 			)
 		);
 
