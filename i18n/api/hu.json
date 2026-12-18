@@ -1,8 +1,20 @@
 {
 	"@metadata": {
 		"authors": [
-			"Misibacsi"
+			"Misibacsi",
+			"Dj"
 		]
 	},
-	"apihelp-query+pageimages-param-langcode": "A kép megjelenítendő nyelvi kódja, ha több nyelv van támogatva."
+	"apihelp-query+pageimages-summary": "Információkat ad vissza a lapon található képekről, például a bélyegképről és a fényképek meglétéről.",
+	"apihelp-query+pageimages-example-1": "Az <kbd>Albert Einstein</kbd> lapon található kép nevének és <kbd>100</kbd> képpont széles bélyegképének lekérése.",
+	"apihelp-query+pageimages-param-prop": "Milyen információkat adjon vissza:",
+	"apihelp-query+pageimages-paramvalue-prop-thumbnail": "A laphoz társított bélyegkép URL-címe és méretei, ha van ilyen.",
+	"apihelp-query+pageimages-paramvalue-prop-original": "A laphoz társított kép URL-címe és eredeti méretei, ha van ilyen.",
+	"apihelp-query+pageimages-paramvalue-prop-name": "A kép címe.",
+	"apihelp-query+pageimages-param-thumbsize": "A bélyegképek maximális szélessége képpontban.",
+	"apihelp-query+pageimages-param-langcode": "A kép megjelenítéséhez használt nyelv kódja, ha a kép több nyelvet is támogat.",
+	"apihelp-query+pageimages-param-limit": "A visszaadandó lapok számának beállításai.",
+	"apihelp-query+pageimages-param-license": "A lapképek korlátozása adott licenctípusra:",
+	"apihelp-query+pageimages-paramvalue-license-free": "Csak szabad licencű képek.",
+	"apihelp-query+pageimages-paramvalue-license-any": "A legjobb kép, függetlenül attól, hogy szabad vagy nem szabad licencű."
 }
