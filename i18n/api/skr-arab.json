@@ -1,0 +1,19 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"apihelp-query+pageimages-summary": "صفحے تے تصویراں بارے معلومات واپس کریندے، جیویں تھمب نیل تے فوٹواں دی موجودگی۔",
+	"apihelp-query+pageimages-example-1": "<kbd>Albert Einstein</kbd> صفحے تے تصویر دا ناں تے <kbd>100</kbd>-پکسل تھمب نیل گھنو۔",
+	"apihelp-query+pageimages-param-prop": "کہڑی معلومات واپس کرݨی ہے:",
+	"apihelp-query+pageimages-paramvalue-prop-thumbnail": "صفحے نال جڑی تھمب نیل تصویر دا URL تے سائز، جے کوئی ہووے۔",
+	"apihelp-query+pageimages-paramvalue-prop-original": "صفحے نال جڑی تصویر دا URL تے اصل سائز، جے کوئی ہووے۔",
+	"apihelp-query+pageimages-paramvalue-prop-name": "تصویر عنوان۔",
+	"apihelp-query+pageimages-param-thumbsize": "تھمب نیل تصویراں دی پکسلاں وچ ودھ توں ودھ چوڑائی۔",
+	"apihelp-query+pageimages-param-langcode": "او زبان دا کوڈ جیندے وچ تصویر پیش کیتی ویسی جے کئی زباناں دی حمایت ہووے",
+	"apihelp-query+pageimages-param-limit": "کتنے صفحیاں دیاں خصوصیات واپس کرݨیاں ہن۔",
+	"apihelp-query+pageimages-param-license": "صفحہ تصویراں کوں خاص لائسنس قسم تک محدود کرو:",
+	"apihelp-query+pageimages-paramvalue-license-free": "صرف آزاد تصویراں۔",
+	"apihelp-query+pageimages-paramvalue-license-any": "سب توں چنگی تصویر، چاہے آزاد ہووے یا غیر آزاد۔"
+}
