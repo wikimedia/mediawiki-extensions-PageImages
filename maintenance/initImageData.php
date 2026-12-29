@@ -6,7 +6,7 @@ if ( $IP === false ) {
 }
 require_once "$IP/maintenance/Maintenance.php";
 
-use MediaWiki\Deferred\LinksUpdate\ImageLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\JobQueue\JobQueueGroup;
 use MediaWiki\Maintenance\Maintenance;
 use PageImages\Job\InitImageDataJob;
@@ -50,7 +50,7 @@ class InitImageData extends Maintenance {
 		do {
 			$dbr = $this->getServiceContainer()
 				->getConnectionProvider()
-				->getReplicaDatabase( ImageLinksTable::VIRTUAL_DOMAIN );
+				->getReplicaDatabase( VirtualDomains::LINKS );
 			$queryBuilder = $dbr->newSelectQueryBuilder()
 				->select( 'page_id' )
 				->from( 'page' )

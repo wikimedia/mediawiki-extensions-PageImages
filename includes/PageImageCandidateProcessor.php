@@ -5,7 +5,7 @@ namespace PageImages;
 use Exception;
 use MediaWiki\Config\Config;
 use MediaWiki\Context\DerivativeContext;
-use MediaWiki\Deferred\LinksUpdate\LinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\FileRepo\File\File;
 use MediaWiki\FileRepo\RepoGroup;
 use MediaWiki\Http\HttpRequestFactory;
@@ -319,7 +319,7 @@ class PageImageCandidateProcessor {
 			return [];
 		}
 
-		$dbr = $this->lbFactory->getRemoteReplicaDatabase( $dbName, LinksTable::VIRTUAL_DOMAIN );
+		$dbr = $this->lbFactory->getRemoteReplicaDatabase( $dbName, VirtualDomains::LINKS );
 		$id = $dbr->newSelectQueryBuilder()
 			->select( 'page_id' )
 			->from( 'page' )
