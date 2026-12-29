@@ -286,24 +286,26 @@ class PageImageCandidateProcessor {
 	 * @throws Exception
 	 */
 	protected function getDenylist(): array {
-		return $this->mainWANObjectCache->getWithSetCallback(
-			$this->mainWANObjectCache->makeKey( 'pageimages-denylist' ),
-			$this->config->get( 'PageImagesDenylistExpiry' ),
-			function () {
-				$list = [];
-				foreach ( $this->config->get( 'PageImagesDenylist' ) as $source ) {
-					array_push( $list, ...match ( $source['type'] ) {
-						'db' => $this->getDbDenylist( $source['db'], $source['page'] ),
-						'url' => $this->getUrlDenylist( $source['url'] ),
-						default => throw new RuntimeException(
-							"unrecognized image denylist type '{$source['type']}'"
-						)
-					} );
-				}
-
-				return array_flip( $list );
+		$callback = function () {
+			$list = [];
+			foreach ( $this->config->get( 'PageImagesDenylist' ) as $source ) {
+				array_push( $list, ...match ( $source['type'] ) {
+					'db' => $this->getDbDenylist( $source['db'], $source['page'] ),
+					'url' => $this->getUrlDenylist( $source['url'] ),
+					default => throw new RuntimeException(
+						"unrecognized image denylist type '{$source['type']}'"
+					)
+				} );
 			}
-		);
+
+			return array_flip( $list );
+		};
+
+		return $this->mainWANObjectCache->buildGetWithSetCallback()
+			->key( 'pageimages-denylist' )
+			->lifetime( $this->config->get( 'PageImagesDenylistExpiry' ) )
+			->callback( $callback )
+			->fetch();
 	}
 
 	/**
