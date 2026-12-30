@@ -3,8 +3,8 @@
 namespace PageImages;
 
 use MediaWiki\Extension\Scribunto\Engines\LuaCommon\TitleAttributeResolver;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Parser\ParserOutputFlags;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\Title;
 
 class LuaPageImageResolver extends TitleAttributeResolver {

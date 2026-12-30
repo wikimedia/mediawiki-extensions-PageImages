@@ -41,7 +41,7 @@ class ApiQueryPageImages extends ApiQueryBase {
 	 * (see {@see ApiPageSet::getGoodPages}) union the set of "missing"
 	 * titles in the File namespace that might correspond to foreign files.
 	 * The latter are included because titles in the File namespace are
-	 * expected to be found with {@see \RepoGroup::findFile}.
+	 * expected to be found with {@see RepoGroup::findFile}.
 	 *
 	 * @return PageReference[] A map of page ID, which will be negative in the case
 	 *  of missing titles in the File namespace, to PageReference object
